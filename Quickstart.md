@@ -77,7 +77,7 @@ git clone https://github.com/AurelWeinhold/calm.git
 Or, if you want to use ssh,
 ```
 git clone git@github.com:AurelWeinhold/calm.git
-``` 
+```
 
 This will clone the repository into the directory `calm` in your current working
 directoy. From now on we will use `calm` to reference the repository. If you
@@ -116,3 +116,8 @@ ansible -i calm/ansibleinventory/multinode all -m ping
 ```
 If this task does not fail, congratulations you have finished your very first
 steps into calm.
+
+
+
+## Sources
+[OpenStack quick start uide](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)
