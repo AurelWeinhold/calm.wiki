@@ -110,9 +110,11 @@ that, you will want to change `[storage:children]` to `[storage]` remove
 `compute` underneath the headder and add all your IP-Addresses.*
 
 
-Check to see if you can reach all your servers by pinging them with Ansible
+Check to see if you can reach all your servers by pinging them with Ansible.
+Where $USER should be replaced by your admin user with which you have exchanged
+ssh keys.
 ```
-ansible -i calm/ansibleinventory/multinode all -m ping
+ansible -i calm/ansibleinventory/multinode all -u $USER -m ping
 ```
 If this task does not fail, congratulations you have finished your very first
 steps into calm.
