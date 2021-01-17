@@ -120,24 +120,21 @@ If this task does not fail, congratulations you have finished your very first
 steps into calm.
 
 ## Openstack Deployment
-
 ```
 ansible-playbook -i calm/ansibleInventory/multinode -e ansible_python_interpreter=/usr/bin/python3 pre_bootstrap-setup.yml
 ```
-
 ```
 kolla-ansible -i calm/ansibleInventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
 ```
-
 ```
 kolla-ansible -i calm/ansibleInventory/multinode prechecks
 ```
 
-TODO: `/etc/hosts` file anpassen mit playbook(`post_bootstrap-setup.yml`) und regex und dann
+Note that `post_bootstrap-setup.yml` does not exist yet. This means as of right
+now, we can not get any further in the deployment.
 ```
 ansible-playbook -i calm/ansibleInventory/multinode post_bootstrap-setup.yml
 ```
-
 ```
 kolla-ansible -i calm/ansibleInventory/multinode deploy
 ```
