@@ -122,24 +122,24 @@ steps into calm.
 ## Openstack Deployment
 
 ```
-ansible-playbook -i path/to/multinode -e ansible_python_interpreter=/usr/bin/python3 pre_bootstrap-setup.yml
+ansible-playbook -i calm/ansibleInventory/multinode -e ansible_python_interpreter=/usr/bin/python3 pre_bootstrap-setup.yml
 ```
 
 ```
-kolla-ansible -i path/to/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
+kolla-ansible -i calm/ansibleInventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
 ```
 
 ```
-kolla-ansible -i path/to/multinode prechecks
+kolla-ansible -i calm/ansibleInventory/multinode prechecks
 ```
 
-TODO: /etc/hosts file anpassen mit playbook(post_bootstrap-setup.yml) und regex und dann 
+TODO: `/etc/hosts` file anpassen mit playbook(`post_bootstrap-setup.yml`) und regex und dann
 ```
-ansible-playbook -i path/to/multinode post_bootstrap-setup.yml
+ansible-playbook -i calm/ansibleInventory/multinode post_bootstrap-setup.yml
 ```
 
 ```
-kolla-ansible -i path/to/multinode deploy
+kolla-ansible -i calm/ansibleInventory/multinode deploy
 ```
 
 ## Sources
