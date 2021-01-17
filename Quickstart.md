@@ -111,7 +111,7 @@ that, you will want to change `[storage:children]` to `[storage]` remove
 
 
 Check to see if you can reach all your servers by pinging them with Ansible.
-Where $USER should be replaced by your admin user with which you have exchanged
+Where `$USER` should be replaced by your admin user with which you have exchanged
 ssh keys.
 ```
 ansible -i calm/ansibleinventory/multinode all -u $USER -m ping
