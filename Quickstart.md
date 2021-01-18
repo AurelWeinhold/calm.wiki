@@ -140,4 +140,4 @@ kolla-ansible -i calm/ansibleinventory/multinode deploy
 ```
 
 ## Sources
-[OpenStack quick start uide](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)
+[OpenStack quick start guide](https://docs.openstack.org/kolla-ansible/latest/user/quickstart.html)
