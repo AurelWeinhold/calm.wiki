@@ -47,7 +47,9 @@ Obviously update your package list for apt or snap to get the latest version of 
 Netplan has three locations from which it reads config files:
 
 /run/netplan/*.yaml
+
 /etc/netplan/*.yaml
+
 /lib/netplan/*.yaml
 
 Alphabetically later files, no matter what directory in, will amend keys if the key does not already exist and override previous keys if they do.
