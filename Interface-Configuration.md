@@ -42,7 +42,7 @@ If netplan is not already installed, you may install it with apt on debian/ubunt
 
 Obviously update your package list for apt or snap to get the latest version of netplan.
 
-# <a name="_configuring_a_interface"></a> Configuring a static interface
+# <a name="_configuring_a_interface"></a> Configuring your Interfaces
 
 Netplan has three locations from which it reads config files:
 
