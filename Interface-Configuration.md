@@ -52,7 +52,7 @@ Netplan has three locations from which it reads config files:
 
 /lib/netplan/*.yaml
 
-Alphabetically later files, no matter what directory in, will amend keys if the key does not already exist and override previous keys if they do.
+Alphabetically later files, no matter what directory in, will amend properties if the property does not already exist and override previous properties if they do.
 
 This means you can keep whatever config files you already have, we just have to add a alphabetically later file to overwrite the things we need.
 
