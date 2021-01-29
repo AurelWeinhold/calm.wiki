@@ -131,7 +131,7 @@ To see errors in your configuration use
 
 If your configuration is error free use:
 
-`sudo netplan try` to apply the changes temporarily, if the configuration leads to connection loss, because is was misconfigured netplan will automatically reset after 120 seconds.
+`sudo netplan try` to apply the changes temporarily, if the configuration leads to connection loss, because is was misconfigured netplan will automatically revert after 120 seconds.
 
 If you are renaming your Interfaces, the changes will only show up after a reboot of the machines.
 
