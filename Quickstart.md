@@ -30,12 +30,6 @@ sudo apt update
 sudo apt install python3-dev libffi-dev gcc libssl-dev
 ```
 
-#### CentOs or RHEL 8
-Use dnf to install the packages.
-```bash
-sudo dnf install python3-devel libffi-devel gcc openssl-devel python3-libselinux
-```
-
 ### Python dependencies
 #### Python virtual environment
 We highly recommend using a virtual environment to install python dependencies.
