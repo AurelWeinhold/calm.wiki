@@ -113,21 +113,24 @@ If this task does not fail, congratulations you have finished your very first
 steps into calm.
 
 ## Openstack Deployment
+To deploy you first need to prepare your servers for the bootstrap. We have
+created some helper scripts for you to make this easier. Run  
+**TODO Which of these need to be called setting the python interpreter and which
+of these do not?**
 ```
-ansible-playbook -i calm/ansibleinventory/multinode -e ansible_python_interpreter=/usr/bin/python3 calm/playbooks/pre_bootstrap-setup.yml
+ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/install_apt_dependencies.yml
+ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/create_calmenv.yml
+ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/install_pip_dependencies.yml
 ```
+Then bootstrap your servers using
 ```
 kolla-ansible -i calm/ansibleinventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
 ```
+Check if everything went fine by using the following command
 ```
 kolla-ansible -i calm/ansibleinventory/multinode prechecks
 ```
-
-Note that `post_bootstrap-setup.yml` does not exist yet. This means as of right
-now, we can not get any further in the deployment.
-```
-ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/post_bootstrap-setup.yml
-```
+Now you can deploy:
 ```
 kolla-ansible -i calm/ansibleinventory/multinode deploy
 ```
