@@ -99,7 +99,7 @@ cp -r config/etc/kolla/globals.yml /etc/kolla
 ```
 
 After cloning the calm repository you should have a multinode inventory file
-located at `ansibleinventory/multinode`. In this inventory file you might need
+located at `inventory/multinode`. In this inventory file you might need
 to change IP-Addresses to the actual ones of your servers. Under `[control]` you
 will need to replace the IP-Address with the IP-Address to your dedicated
 control-node. Under `[compute]` you will need to replace all IP-Addresses with
@@ -113,7 +113,7 @@ Check to see if you can reach all your servers by pinging them with Ansible.
 Where `$USER` should be replaced by your admin user with which you have exchanged
 ssh keys.
 ```
-ansible -i ansibleinventory/multinode all -u $USER -m ping
+ansible -i inventory/multinode all -u $USER -m ping
 ```
 If this task does not fail, congratulations you have finished your very first
 steps into calm.
@@ -124,21 +124,21 @@ created some helper scripts for you to make this easier. Run
 **TODO Which of these need to be called setting the python interpreter and which
 of these do not?**
 ```
-ansible-playbook -i ansibleinventory/multinode playbooks/install_apt_dependencies.yml
-ansible-playbook -i ansibleinventory/multinode playbooks/create_calmenv.yml
-ansible-playbook -i ansibleinventory/multinode playbooks/install_pip_dependencies.yml
+ansible-playbook -i inventory/multinode playbooks/install_apt_dependencies.yml
+ansible-playbook -i inventory/multinode playbooks/create_calmenv.yml
+ansible-playbook -i inventory/multinode playbooks/install_pip_dependencies.yml
 ```
 Then bootstrap your servers using
 ```
-kolla-ansible -i ansibleinventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
+kolla-ansible -i inventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
 ```
 Check if everything went fine by using the following command
 ```
-kolla-ansible -i ansibleinventory/multinode prechecks
+kolla-ansible -i inventory/multinode prechecks
 ```
 Now you can deploy:
 ```
-kolla-ansible -i ansibleinventory/multinode deploy
+kolla-ansible -i inventory/multinode deploy
 ```
 
 ## Sources
