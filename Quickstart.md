@@ -74,7 +74,7 @@ git clone git@github.com:AurelWeinhold/calm.git
 ```
 
 This will clone the repository into the directory `calm` in your current working
-directoy. From now on we will use `calm` to reference the repository. If you
+directory. From now on we will use `calm` to reference the repository. If you
 choose to change the name, or the directory where you clone it, you can do so
 just be aware that you might need to change some paths used in the guide.
 
@@ -87,13 +87,12 @@ sudo mkdir -p /etc/kolla
 sudo chown $USER:$USER /etc/kolla
 ```
 
-Copy `globals.yml` and `passwords.yml` into Kolla-Ansible's config-directoy.
-**TODO: Use our own `globals.yml` and `passwords.yml`**
+Copy `globals.yml` into Kolla-Ansible's config-directoy.
 ```
-cp -r calmenv/share/kolla-ansible/etc_examples/kolla/* /etc/kolla
+cp -r calm/config/etc/kolla/globals.yml /etc/kolla
 ```
 
-After cloning the calm repository you should have an multinode inventory file
+After cloning the calm repository you should have a multinode inventory file
 located at `calm/ansibleinventory/multinode`. In this inventory file you might
 need to change IP-Addresses to the actual ones of your servers. Under
 `[control]` you will need to replace the IP-Address with the IP-Address to your
