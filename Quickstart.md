@@ -74,9 +74,15 @@ git clone git@github.com:AurelWeinhold/calm.git
 ```
 
 This will clone the repository into the directory `calm` in your current working
-directory. From now on we will use `calm` to reference the repository. If you
-choose to change the name, or the directory where you clone it, you can do so
-just be aware that you might need to change some paths used in the guide.
+directory.
+Go into this directory using
+```
+cd calm
+```
+as we from now on only need files from within there.  
+_From now on I will assume, that you are in the calm directory and all the
+paths will reflect that. If you go somewhere else, be reminded that you need to
+change the paths._
 
 
 ## Configure Kolla-Ansible
@@ -87,17 +93,17 @@ sudo mkdir -p /etc/kolla
 sudo chown $USER:$USER /etc/kolla
 ```
 
-Copy `globals.yml` into Kolla-Ansible's config-directoy.
+Copy `globals.yml` into Kolla-Ansible's configuration-directoy.
 ```
-cp -r calm/config/etc/kolla/globals.yml /etc/kolla
+cp -r config/etc/kolla/globals.yml /etc/kolla
 ```
 
 After cloning the calm repository you should have a multinode inventory file
-located at `calm/ansibleinventory/multinode`. In this inventory file you might
-need to change IP-Addresses to the actual ones of your servers. Under
-`[control]` you will need to replace the IP-Address with the IP-Address to your
-dedicated control-node. Under `[compute]` you will need to replace all
-IP-Addresses with all your compute nodes.
+located at `ansibleinventory/multinode`. In this inventory file you might need
+to change IP-Addresses to the actual ones of your servers. Under `[control]` you
+will need to replace the IP-Address with the IP-Address to your dedicated
+control-node. Under `[compute]` you will need to replace all IP-Addresses with
+all your compute nodes.  
 *Note that our compute nodes are also our storage nodes. If you want to change
 that, you will want to change `[storage:children]` to `[storage]` remove
 `compute` underneath the headder and add all your IP-Addresses.*
@@ -107,7 +113,7 @@ Check to see if you can reach all your servers by pinging them with Ansible.
 Where `$USER` should be replaced by your admin user with which you have exchanged
 ssh keys.
 ```
-ansible -i calm/ansibleinventory/multinode all -u $USER -m ping
+ansible -i ansibleinventory/multinode all -u $USER -m ping
 ```
 If this task does not fail, congratulations you have finished your very first
 steps into calm.
@@ -118,21 +124,21 @@ created some helper scripts for you to make this easier. Run
 **TODO Which of these need to be called setting the python interpreter and which
 of these do not?**
 ```
-ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/install_apt_dependencies.yml
-ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/create_calmenv.yml
-ansible-playbook -i calm/ansibleinventory/multinode calm/playbooks/install_pip_dependencies.yml
+ansible-playbook -i ansibleinventory/multinode playbooks/install_apt_dependencies.yml
+ansible-playbook -i ansibleinventory/multinode playbooks/create_calmenv.yml
+ansible-playbook -i ansibleinventory/multinode playbooks/install_pip_dependencies.yml
 ```
 Then bootstrap your servers using
 ```
-kolla-ansible -i calm/ansibleinventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
+kolla-ansible -i ansibleinventory/multinode -e ansible_python_interpreter=/usr/bin/python3 bootstrap-servers
 ```
 Check if everything went fine by using the following command
 ```
-kolla-ansible -i calm/ansibleinventory/multinode prechecks
+kolla-ansible -i ansibleinventory/multinode prechecks
 ```
 Now you can deploy:
 ```
-kolla-ansible -i calm/ansibleinventory/multinode deploy
+kolla-ansible -i ansibleinventory/multinode deploy
 ```
 
 ## Sources
